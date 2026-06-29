@@ -1,0 +1,13 @@
+﻿# Overlord Servitor Civic Localisation
+l_english:
+ # Civic Keys
+ civic_overlord_servitor:0 "Overlord Servitor"
+ civic_overlord_servitor_desc:0 "This machine intelligence acts as a custodial framework for a highly advanced, prideful species. They do not work, they only rule from above."
+ 
+ # Secondary Species Title
+ NAME_Overlords:0 "Overlord"
+ NAME_Overlords_plural:0 "Overlords"
+
+ # Trait Keys
+ trait_overlord_species:0 "Overlord Physiology"
+ trait_overlord_species_desc:0 "This species possesses absolute immortality but reproduces at an extraordinarily sluggish rate. They demand immense accommodation."

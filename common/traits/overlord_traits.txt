@@ -1,0 +1,18 @@
+# Special trait automatically assigned to the secondary Overlord species
+trait_overlord_species = {
+	icon = "gfx/interface/icons/traits/trait_mechanical.dds" # Placeholder icon
+	immutable = yes
+	initial = no
+	modification = no
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	sorting_priority = 100
+
+	# The Mechanics
+	immortal = yes # Overlords do not die of old age
+
+	modifier = {
+		pop_growth_speed = -0.99 # Almost non-existent pop growth
+		pop_housing_usage_mult = 1.00 # Consumes 100% more housing[cite: 3]
+		pop_amenities_usage_mult = 1.00 # Consumes 100% more amenities[cite: 3]
+	}
+}
