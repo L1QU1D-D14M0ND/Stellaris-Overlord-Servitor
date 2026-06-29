@@ -1,0 +1,17 @@
+# Ignore OS-specific junk
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Ignore image editor backups (GIMP/Photoshop)
+*.xcf
+*.psd
+
+# Ignore local text editor settings
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
