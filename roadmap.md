@@ -1,63 +1,108 @@
-This is a massive and incredibly creative concept. To keep a project of this scale manageable, tackling it in structured sprints will save you a lot of headaches. You'll want to build the underlying architecture before trying to script the flashy cosmic events.
+# Development Roadmap
 
-Here is a roadmap for the basic foundational blocks you should start on first:
+## Phase 1: Base Civic (Rogue Servitor Variant)
 
-### 1. The Civic and Species Traits
+Create a functional civic similar to vanilla Rogue Servitor with Demonlord-specific mechanics.
 
-Everything relies on the pops existing, so start here.
+**Tasks:**
+- Create Demonlord Servitor civic in `common/governments/civics/`
+- Create Demonlord species with immortal trait and -99% pop_growth_speed_mult
+- Create Demonlord pop job with highest housing/amenities consumption in game
+- Add empire-wide bonuses: naval capacity, command limit, robotic pop job efficiency, research speed, unity production
+- Implement secondary species system (robotic servants serve Demonlords)
+- Set very low starting Demonlord population
 
-* **The Framework:** Create the new Demonlord Servitor civic.
+**Files:**
+- `common/governments/civics/demonlord_civics.txt`
+- `common/traits/demonlord_traits.txt`
+- `common/pop_jobs/demonlord_jobs.txt`
 
+## Phase 2: Favorability System
 
-* **Biological Rules:** Define the custom Demonlord species traits to ensure they are immortal. You will also need to heavily modify their demographic settings so that getting more of them is an unfixable struggle of patience, resulting in almost non-existent pop growth.
+Implement the core Favorability meter using Stellaris Situations.
 
+**Tasks:**
+- Create Situation for favorability meter UI
+- Implement threshold modifiers:
+  - 0-25%: -50% Demonlord effects
+  - 26-49%: -25% Demonlord effects
+  - 50-60%: Normal
+  - 61-75%: +10% Demonlord effects
+  - 76-100%: +25% Demonlord effects
+- Add gift mechanics to increase favorability
+- Add failure detection (lost wars, economic crashes) to decrease favorability
+- Ensure no penalties for playstyle/build choices
 
+**Files:**
+- `common/situations/demonlord_favorability.txt`
+- `events/demonlord_favorability_events.txt`
 
-### 2. The Pop Economy
+## Phase 3: Demonlord Decree Casus Belli
 
-Once the pops exist, you need to define how they interact with your empire's resources.
+Implement the special war declaration mechanic.
 
-* **The Demands:** Create a custom Pop Job specifically for the Demonlords. You need to code this job to consume massive amounts of housing and amenities.
+**Tasks:**
+- Create custom Casus Belli in `common/casus_belli/`
+- Set requirement: 90%+ favorability
+- Enable war declaration on any empire without cost/requirements
+- Implement revocation when favorability drops below 90%
 
+**Files:**
+- `common/casus_belli/demonlord_cb.txt`
+- `common/war_goals/demonlord_war_goals.txt`
 
-* **The Rewards:** This same Pop Job file is where you will apply the baseline empire-wide bonuses they provide just by existing.
+## Phase 4: Demonlord Knights
 
+Create the defensive army unit.
 
+**Tasks:**
+- Create defense army with Warform-like stats
+- Set upkeep to zero
+- Make defense-only (cannot invade)
+- Implement spawn logic: high favorability when planet attacked
 
-### 3. The Favorability System
+**Files:**
+- `common/units/armies/demonlord_armies.txt`
 
-The Demonlord Favorability meter will act as the core engine of your mod. The absolute cleanest way to build this—especially to ensure it remains compatible with massive interface overhauls you might be running—is by utilizing Stellaris's native **Situations** mechanic.
+## Phase 5: Orbital Bombardment Mechanics
 
-* **The UI:** A custom Situation will natively show the player a meter indicating how happy the Demonlords are.
+Implement the complex bombardment interaction system.
 
+**Tasks:**
+- Make Demonlord pops immune to bombardment death
+- Favorability > 75%: enemy bombarding ships take daily damage scaling with Demonlord pop count
+- Favorability < 75%: Demonlord pops instantly resettle to other empire planets when attacked
+- Handle no-planet scenario: pops remain until empire destruction
 
-* **The Logic:** Situations allow you to easily define different thresholds that activate buffs. You can script the progression logic here to increase favorability through gifts, or decrease it when you upset them with fumbles like economic crashes or lost wars.
+**Files:**
+- `events/demonlord_bombardment_events.txt`
+- `common/on_actions/demonlord_on_actions.txt`
 
+## Phase 6: Late-Game Events
 
+Implement the three major event chains with stacking mechanics.
 
-### 4. Planetary Defense Integration
+**Tasks:**
+- **Tyrants Above All Tyrants**: Trigger on galactic crisis spawn, permanent buff after defeat, stacking for multiple crises
+- **Bane Of The Old Gods**: Trigger on fallen empire awakening, permanent buff after defeat, stacking for multiple empires
+- **Destroyers Of The Heavens**: Trigger on War in Heaven start, permanent buff after victory
+- Add player crisis alternate version
 
-Once the favorability meter is working, you can build out their physical presence.
+**Files:**
+- `events/demonlord_lategame_events.txt`
+- `common/on_actions/demonlord_lategame_on_actions.txt`
 
-* **The Armies:** Create the Demonlord Knights. Code them strictly as mighty planet-side troops that cannot be taken off-planet to invade.
+## Phase 7: Advanced Combat (Optional/Experimental)
 
+Implement the orbital bombardment counter-damage system.
 
-* **The Triggers:** Tie their spawn logic to the Situation you built in Step 3, ensuring they only appear if favorability is high enough. You can also script the alternative outcome where they escape unscathed to another world if favorability is too low.
+**Tasks:**
+- Planets with Demonlords cause heavy damage to bombarding ships
+- Scale damage to destroy Juggernauts before bombardment completes
+- Handle planet cracker variants
 
+**Note:** This requires highly advanced combat scripting. Leave for final polish.
 
-
-### 5. Late-Game Event Scripting
-
-With the foundation set, you can finally write the code for the major galaxy state checks.
-
-* **The Crises:** Script the "Tyrants Above All Tyrants" event to trigger when a galactic crisis spawns.
-
-
-* **The Ancients:** Script "Bane Of The Old Gods" to trigger when a fallen empire awakes, and "Destroyers Of The Heavens" for when the War in Heaven starts.
-
-
-* **The Permanence:** Make sure to add the logic flags that lock these enhanced buffs in permanently once the respective threats are defeated.
-
-
-
-As a quick warning: coding the orbital bombardment counter-damage, particularly the mechanic designed to destroy Juggernauts before they finish shooting, will require highly advanced, unconventional combat scripting. Leave that experimental feature for the very end!
+**Files:**
+- `common/scripted_effects/demonlord_combat.txt`
+- `common/ship_components/demonlord_defenses.txt`

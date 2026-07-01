@@ -1,0 +1,49 @@
+demonlord = {
+	category = bio_trophy
+	can_be_automated = no
+	swappable_data = {
+		default = {
+			building_icon = building_organic_sanctuary
+		}
+	}
+	tags = {
+		unity
+	}
+	possible_pre_triggers = {
+		is_sapient = yes
+		is_robotic = no
+	}
+	# Strict Lock: ONLY species with the Demonlord trait can take this job
+	possible = {
+		species = {
+			has_trait = trait_demonlord
+		}
+	}
+	# The Rewards: What they produce and consume
+	resources = {
+		category = planet_bio_trophies
+		upkeep = {
+			food = 2
+			consumer_goods = 3
+		}
+		produces = {
+			unity = 5
+		}
+	}
+	planet_modifier = {
+		pop_cat_complex_drone_bonus_workforce_mult = 0.01
+	}
+	weight = {
+		weight = 100
+	}
+	# Empire-Wide Bonuses: These apply to your whole country for every Demonlord pop
+	country_modifier = {
+		country_naval_cap_add = 2
+		command_limit_add = 2
+		country_physics_research_speed_mult = 0.02
+		country_society_research_speed_mult = 0.02
+		country_engineering_research_speed_mult = 0.02
+		country_unity_produces_mult = 0.02
+		job_robot_produces_mult = 0.05
+	}
+}

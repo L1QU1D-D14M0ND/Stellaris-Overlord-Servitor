@@ -1,0 +1,20 @@
+﻿l_english:
+ civic_demonlord_servitor:0 "Demonlord Servitor"
+ civic_demonlord_servitor_desc:0 "This machine intelligence acts as a custodial and servant framework for a highly advanced, prideful and powerful species. The Demonlords do not work, they only rule from above."
+ civic_demonlord_servitor_effects:0 "§YDemonlord Servitor§!\nDemonlord pops provide the following empire-wide bonuses:\n  §G+2§! Naval Capacity\n  §G+2§! Command Limit\n  §G+2%§! Research Speed\n  §G+2%§! Unity Production\n  §G+5%§! Robotic Pop Job Efficiency\n\nCreates a secondary Demonlord species with extremely limited growth and high resource demands."
+ civic_demonlord_servitor_secondary_species:0 "Demonlord Species"
+ 
+ NAME_Demonlords:0 "Demonlord"
+ NAME_Demonlords_plural:0 "Demonlords"
+
+ trait_demonlord:0 "Demonlord Physiology"
+ trait_demonlord_desc:0 "This species possesses power beyond mortal comprehension but reproduces at an extraordinarily sluggish rate. They demand immense accommodation and are effectively immortal."
+
+ job_demonlord:0 "Demonlord"
+ job_demonlord_plural:0 "Demonlords"
+ job_demonlord_desc:0 "These magnificent beings do not labor. Their mere presence demands absolute perfection from their machine custodians, while providing invaluable insight to the empire."
+
+ demonlord_favorability.1.name:0 "Offer Tribute to Demonlords"
+ demonlord_favorability.1.desc:0 "We can offer gifts to the Demonlords to increase their favorability. This will cost 100 energy and 50 consumer goods."
+ demonlord_favorability.1.a:0 "Offer the tribute"
+ demonlord_favorability.1.b:0 "We cannot afford this"

@@ -9,7 +9,6 @@ Unlike vanilla Rogue Servitor, where Bio-Trophies are "forced pampering" (the Sy
 ## Demonlords
 
 ### The good
-
 - **Immortal, literally.** Demonlord pops cannot be killed by invasion, orbital bombardment, planet cracking, or any other conventional method that would normally kill a pop. The only way to lose Demonlord pops is for the empire itself to be destroyed.
     - This is a deliberate, non-negotiable design commitment, not a soft gameplay bonus. Demonlords are meant to read as fundamentally special and unique pops, both narratively (they are not "just another species," they are close to unkillable god-like beings) and mechanically (none of the normal pop-death systems in the game apply to them)
     - If a planet hosting Demonlord pops is lost (invaded, destroyed, or otherwise rendered unable to support them), those pops migrate to another planet in the empire that has a Demonlord Sanctuary. If no such planet exists, they instead become jobless survivors rather than being removed
@@ -22,11 +21,10 @@ Unlike vanilla Rogue Servitor, where Bio-Trophies are "forced pampering" (the Sy
 - They openly and nonchalantly disdain fallen empires and become more active with their buffs when certain unreasonable opponents awake from their slumber, the enhanced buffs become permanent once you defeat any fallen empire
 - **Attacks are an inconvenience, not a threat.** Demonlords are never at any real risk when a world is attacked — their immortality means the outcome is never in question for them personally. What favorability actually governs is whether they can be bothered to deal with the indignity of it at all
     - If favorability is not high enough, they simply find an active invasion or bombardment too bothersome to tolerate and relocate themselves to another world rather than deal with it, leaving the planet to fend for itself
-    - If favorability is high enough, they consider the planet worth the inconvenience of defending and gradually spawn Demonlord Knights, all mighty planet side troops
+    - If favorability is high enough, they consider the planet worth the inconvenience of defending and gradually spawn Knightmare Cavalry, all mighty planet side troops
 - Planets harboring Demonlords will cause heavy damage to ships that try to orbital bombard the world or use planet crackers and its variants (these planets can be targeted by ships but by doing so they will suffer great daily continuous damage, this damage is high enough to destroy Juggernauts before they can finish the shooting sequence, basically softlocking them out from successfully destroying a planet with Demonlord pops in them)
 
 ### The bad
-
 - **Extremely few pops, by design.** The intent is never to have "many" Demonlords, so the civic should reward squeezing maximum value out of the handful of jobs available to them rather than chasing pop growth
     - Demonlord pops carry a species trait, the **Demonlord Trait**, which bundles several of their defining characteristics into one package. Its most important mechanical effect is a **-99% pop growth** modifier — this is the actual implementation of "almost non-existent pop growth," a soft-lock rather than a hard zero, so growing the Demonlord population remains technically possible but is a snail-paced, patience-testing struggle across the entire game rather than something the player can meaningfully engineer
     - The trait is added automatically during empire creation and is **forced, permanent, and non-removable**: it is applied to the secondary species whenever the player selects the Demonlord Servitor civic, cannot be added to or stripped from any species after the fact (no species-rights trait editing), and exists exclusively for this civic — it isn't available as a general-purpose trait elsewhere
@@ -38,7 +36,6 @@ Unlike vanilla Rogue Servitor, where Bio-Trophies are "forced pampering" (the Sy
 ### Demonlord Favorability
 
 A meter showing how happy the Demonlords are, tracked in fixed bands: **0–24% / 25–49% / 50–59% / 60–74% / 75–100%**. It shows the player what he is doing wrong and what he is doing right to appease the Demonlords, and reflects only outcomes — fumbles and bad decisions upset the Demonlords (losing wars, economic crashes, and other *skill issues*), but they don't care about how you play or build, they only react when your plans fail.
-
 **Gaining and losing favorability:**
 - **Passive gain:** as long as every planet hosting Demonlord pops maintains stability above 75%, favorability increases by +0.5% per month
     - If at least one Demonlord-hosting planet fails to meet this requirement (but at least one still does), the passive gain simply stops for that month
@@ -49,7 +46,6 @@ A meter showing how happy the Demonlords are, tracked in fixed bands: **0–24% 
 - **Punishment:** losing a war or suffering an economic crash immediately subtracts -5% favorability (other similarly severe "skill issue" failures should hit the same way)
 
 **Favorability tier effects on the Demonlord Job** (resource output and positive-effect strength scale together at each band):
-
 | Favorability | Demonlord Job output & positive effects |
 |---|---|
 | 0% – 24% | -100% (fully inert, no benefit) |
@@ -59,21 +55,24 @@ A meter showing how happy the Demonlords are, tracked in fixed bands: **0–24% 
 | 75% – 100% | +25% |
 
 **Demonlord Decree Casus Belli:** unlocked only while favorability is at or above 90% (within the 75–100% band above). While active it grants an unlimited-use casus belli with no additional requirements or restrictions. If favorability drops below the 90% threshold, the decree is immediately disabled until favorability is raised back up again.
-
 ## Mod custom events
-
+ 
 ### Event Title: Tyrants Above All Tyrants
-
+ 
 Description: when a galactic crisis (that is not the player) spawns then all effects from Demonlord pops dramatically increase, this effect is made permanent after defeating the crisis. If the player becomes the crisis then they receive an alternate version of this effect that gives them the buff as long as they don't abandon the crisis path.
-
+ 
 ### Event Title: Bane Of The Old Gods
-
+ 
 Description: if a fallen empire awakes then all effects from Demonlord pops dramatically increase, this effect is made permanent after defeating the fallen empire.
-
+ 
 ### Event Title: Destroyers Of The Heavens
 
 Description: if the War in Heaven starts then all effects from Demonlord pops dramatically increase, this effect is made permanent after **WINNING** the War in Heaven.
 
+The player is given a choice of how to fight it:
+- **Join a side** (the standard path): fight alongside one of the two Heaven factions as normal. The dramatic increase to Demonlord effects becomes permanent once the player's side wins the war outright.
+- **Go third party:** instead of allying with either faction, the player may declare against **both** Heaven factions at once, fighting a trilateral war alone against them. The Demonlords find this far more interesting than picking a side, and reward it with a stronger increase to their effects than the standard path offers. This stronger buff only holds for as long as the player is actively fighting both factions and has not capitulated or been forced to peace by either — and it only becomes permanent if the player defeats **both** factions outright. Losing to either side, or being forced into an unfavorable peace, causes the buff to lapse entirely rather than falling back to the standard-path bonus — the Demonlords have no patience for grand gestures that fail halfway.
+
 ## Mod custom items
 
-**Demonlord Knights:** planet side troops that begin gradually spawning on planets with Demonlord pops once favorability is high enough. Like the vanilla Massive War-Form troop, they hit as one of the strongest planetary defense units in the game — high army damage/health, built to shred invading armies — but unlike a normal army they can never be loaded onto ships or used offensively; they exist purely as planetary defense and cannot leave the world they spawned on. Once spawned they are persistent: they remain garrisoned on their planet indefinitely unless they are manually disbanded or destroyed in combat, rather than being resummoned fresh for each attack.
+**Knightmare Cavalry:** planet side troops that begin gradually spawning on planets with Demonlord pops once favorability is high enough. Like the vanilla Massive War-Form troop, they hit as one of the strongest planetary defense units in the game — high army damage/health, built to shred invading armies — but unlike a normal army they can never be loaded onto ships or used offensively; they exist purely as planetary defense and cannot leave the world they spawned on. Once spawned they are persistent: they remain garrisoned on their planet indefinitely unless they are manually disbanded or destroyed in combat, rather than being resummoned fresh for each attack.

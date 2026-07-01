@@ -1,0 +1,94 @@
+demonlord_servitor = {
+	modification = no
+	potential = {
+		authority = {
+			value = auth_machine_intelligence
+		}
+	}
+	possible = {
+		civics = {
+			NOR = {
+				value = civic_machine_servitor
+				value = civic_machine_terminator
+				value = civic_machine_assimilator
+			}
+		}
+	}
+	random_weight = {
+		base = 5
+		modifier = {
+			factor = 0
+			has_global_flag = game_started
+		}
+	}
+	description = "civic_demonlord_servitor_effects"
+	# Favorability-based modifiers
+	triggered_country_modifier = {
+		potential = {
+			variable = {
+				which = demonlord_favorability
+				value < 25
+			}
+		}
+		modifier = {
+			job_demonlord_produces_mult = -0.5
+			job_demonlord_country_modifier_mult = -0.5
+		}
+	}
+	triggered_country_modifier = {
+		potential = {
+			variable = {
+				which = demonlord_favorability
+				value >= 25
+				value < 50
+			}
+		}
+		modifier = {
+			job_demonlord_produces_mult = -0.25
+			job_demonlord_country_modifier_mult = -0.25
+		}
+	}
+	triggered_country_modifier = {
+		potential = {
+			variable = {
+				which = demonlord_favorability
+				value >= 50
+				value < 61
+			}
+		}
+		modifier = {
+			# Normal - no modifiers
+		}
+	}
+	triggered_country_modifier = {
+		potential = {
+			variable = {
+				which = demonlord_favorability
+				value >= 61
+				value < 76
+			}
+		}
+		modifier = {
+			job_demonlord_produces_mult = 0.1
+			job_demonlord_country_modifier_mult = 0.1
+		}
+	}
+	triggered_country_modifier = {
+		potential = {
+			variable = {
+				which = demonlord_favorability
+				value >= 76
+			}
+		}
+		modifier = {
+			job_demonlord_produces_mult = 0.25
+			job_demonlord_country_modifier_mult = 0.25
+		}
+	}
+	has_secondary_species = {
+		title = "civic_demonlord_servitor_secondary_species"
+		traits = {
+			trait = trait_demonlord
+		}
+	}
+}

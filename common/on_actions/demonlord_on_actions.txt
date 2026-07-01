@@ -1,0 +1,17 @@
+on_game_start = {
+	events = {
+		demonlord_favorability.0
+	}
+}
+
+on_new_game = {
+	events = {
+		demonlord_favorability.0
+	}
+}
+
+monthly_pulse = {
+	events = {
+		demonlord_favorability.10
+	}
+}

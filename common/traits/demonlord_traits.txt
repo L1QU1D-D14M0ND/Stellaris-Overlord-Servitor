@@ -1,0 +1,27 @@
+trait_demonlord = {
+	cost = 0
+	icon = "gfx/interface/icons/traits/trait_demonlord.dds"
+	randomized = no
+	sorting_priority = 100
+	allowed_archetypes = {
+		BIOLOGICAL
+		LITHOID
+	}
+	# Modern supported syntax to block addition, removal, or absorption via template shifting
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_remove = {
+		always = no
+	}
+	# Mechanics
+	modifier = {
+		pop_growth_speed_mult = -0.99
+		pop_housing_usage_mult = 5.0
+		pop_amenities_usage_mult = 5.0
+		leader_lifespan_mult = 1000
+	}
+}
