@@ -1,13 +1,19 @@
+# Forced secondary-species trait for Demonlord Servitor.
+# initial = no keeps it out of normal species creation; the civic's
+# has_secondary_species block is what applies it at empire setup.
+
 trait_demonlord = {
 	cost = 0
 	icon = "gfx/interface/icons/traits/trait_demonlord.dds"
+	initial = no
 	randomized = no
+	modification = no
 	sorting_priority = 100
+	immortal_leaders = yes
 	allowed_archetypes = {
 		BIOLOGICAL
 		LITHOID
 	}
-	# Modern supported syntax to block addition, removal, or absorption via template shifting
 	species_potential_add = {
 		always = no
 	}
@@ -17,11 +23,9 @@ trait_demonlord = {
 	species_possible_merge_remove = {
 		always = no
 	}
-	# Mechanics
 	modifier = {
 		pop_growth_speed_mult = -0.99
 		pop_housing_usage_mult = 5.0
 		pop_amenities_usage_mult = 5.0
-		leader_lifespan_mult = 1000
 	}
 }

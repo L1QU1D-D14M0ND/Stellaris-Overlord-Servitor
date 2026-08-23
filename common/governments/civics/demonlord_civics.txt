@@ -1,4 +1,8 @@
-demonlord_servitor = {
+# Demonlord Servitor civic.
+# Empire-wide bonuses come from the Demonlord job and the Favorability situation,
+# not from a static civic modifier. Civics do not support triggered_country_modifier.
+
+civic_demonlord_servitor = {
 	modification = no
 	potential = {
 		authority = {
@@ -22,69 +26,6 @@ demonlord_servitor = {
 		}
 	}
 	description = "civic_demonlord_servitor_effects"
-	# Favorability-based modifiers
-	triggered_country_modifier = {
-		potential = {
-			variable = {
-				which = demonlord_favorability
-				value < 25
-			}
-		}
-		modifier = {
-			job_demonlord_produces_mult = -0.5
-			job_demonlord_country_modifier_mult = -0.5
-		}
-	}
-	triggered_country_modifier = {
-		potential = {
-			variable = {
-				which = demonlord_favorability
-				value >= 25
-				value < 50
-			}
-		}
-		modifier = {
-			job_demonlord_produces_mult = -0.25
-			job_demonlord_country_modifier_mult = -0.25
-		}
-	}
-	triggered_country_modifier = {
-		potential = {
-			variable = {
-				which = demonlord_favorability
-				value >= 50
-				value < 61
-			}
-		}
-		modifier = {
-			# Normal - no modifiers
-		}
-	}
-	triggered_country_modifier = {
-		potential = {
-			variable = {
-				which = demonlord_favorability
-				value >= 61
-				value < 76
-			}
-		}
-		modifier = {
-			job_demonlord_produces_mult = 0.1
-			job_demonlord_country_modifier_mult = 0.1
-		}
-	}
-	triggered_country_modifier = {
-		potential = {
-			variable = {
-				which = demonlord_favorability
-				value >= 76
-			}
-		}
-		modifier = {
-			job_demonlord_produces_mult = 0.25
-			job_demonlord_country_modifier_mult = 0.25
-		}
-	}
 	has_secondary_species = {
 		title = "civic_demonlord_servitor_secondary_species"
 		traits = {

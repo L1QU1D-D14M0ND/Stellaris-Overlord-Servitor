@@ -1,0 +1,153 @@
+# Persistent Favorability meter (0-100). Bidirectional so it can rise and
+# fall without completing. on_progress_complete / on_fail clamp instead of
+# destroying the situation — this is a standing relationship, not a quest.
+
+situation_demonlord_favorability = {
+	picture = GFX_evt_throne_room
+	category = neutral
+	complete_icon = GFX_situation_outcome_positive
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	fail_icon = GFX_situation_outcome_meh
+	fail_icon_frame = GFX_situation_outcome_frame_red
+
+	on_start = {
+	}
+
+	# Stay at the cap rather than ending the meter.
+	on_progress_complete = {
+		add_situation_progress = -0.01
+	}
+	on_fail = {
+		add_situation_progress = 0.01
+	}
+
+	on_abort = {
+		destroy_situation = this
+	}
+
+	abort_trigger = {
+		OR = {
+			NOT = { exists = owner }
+			owner = {
+				NOT = { has_valid_civic = civic_demonlord_servitor }
+			}
+		}
+	}
+
+	start_value = 50
+	progress_direction = bidirectional
+
+	stages = {
+		demonlord_favor_inert = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_red
+			end = 24
+			custom_tooltip = demonlord_favor_inert_tooltip
+			modifier = {
+				planet_demonlords_produces_mult = -1.0
+			}
+		}
+		demonlord_favor_diminished = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_red
+			end = 49
+			custom_tooltip = demonlord_favor_diminished_tooltip
+			modifier = {
+				planet_demonlords_produces_mult = -0.5
+			}
+		}
+		demonlord_favor_baseline = {
+			icon = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_blue
+			end = 59
+			custom_tooltip = demonlord_favor_baseline_tooltip
+		}
+		demonlord_favor_pleased = {
+			icon = GFX_situation_stage_4
+			icon_background = GFX_situation_stage_frame_green
+			end = 74
+			custom_tooltip = demonlord_favor_pleased_tooltip
+			modifier = {
+				planet_demonlords_produces_mult = 0.1
+			}
+		}
+		demonlord_favor_exalted = {
+			icon = GFX_situation_stage_5
+			icon_background = GFX_situation_stage_frame_green
+			end = 100
+			custom_tooltip = demonlord_favor_exalted_tooltip
+			modifier = {
+				planet_demonlords_produces_mult = 0.25
+			}
+		}
+	}
+
+	monthly_progress = {
+		# All hosting planets at 75+ stability: +0.5
+		modifier = {
+			add = 0.5
+			desc = demonlord_favor_passive_gain
+			owner = {
+				any_owned_planet = {
+					planet_hosts_demonlords = yes
+				}
+				NOT = {
+					any_owned_planet = {
+						planet_hosts_demonlords = yes
+						stability < 75
+					}
+				}
+			}
+		}
+		# No hosting planet meets the stability requirement: -0.5
+		# (covers "all below 75" and "no Demonlord worlds at all")
+		modifier = {
+			add = -0.5
+			desc = demonlord_favor_passive_loss
+			owner = {
+				NOT = {
+					any_owned_planet = {
+						planet_hosts_demonlords = yes
+						stability >= 75
+					}
+				}
+			}
+		}
+		# Tribute approach: additional +0.5
+		modifier = {
+			add = 0.5
+			desc = demonlord_favor_tribute_gain
+			current_situation_approach = demonlord_approach_tribute
+		}
+	}
+
+	approach = {
+		name = demonlord_approach_neglect
+		icon = GFX_situation_approach_shrug
+		icon_background = GFX_situation_approach_bg_yellow
+		default = yes
+		on_select = {
+		}
+		ai_weight = {
+			weight = 5
+		}
+	}
+
+	approach = {
+		name = demonlord_approach_tribute
+		icon = GFX_situation_approach_fist
+		icon_background = GFX_situation_approach_bg_green
+		on_select = {
+		}
+		resources = {
+			category = situations
+			upkeep = {
+				energy = 20
+				consumer_goods = 10
+			}
+		}
+		ai_weight = {
+			weight = 1
+		}
+	}
+}

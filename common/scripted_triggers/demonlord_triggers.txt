@@ -1,0 +1,63 @@
+# Country-scope Favorability stage checks. Used by the Demonlord job's
+# triggered_country_modifier blocks so empire bonuses scale with both
+# working Demonlords and the current Favorability band.
+
+demonlord_has_civic = {
+	has_valid_civic = civic_demonlord_servitor
+}
+
+demonlord_favor_is_inert = {
+	any_situation = {
+		is_situation_type = situation_demonlord_favorability
+		current_stage = demonlord_favor_inert
+	}
+}
+
+demonlord_favor_is_diminished = {
+	any_situation = {
+		is_situation_type = situation_demonlord_favorability
+		current_stage = demonlord_favor_diminished
+	}
+}
+
+demonlord_favor_is_baseline = {
+	any_situation = {
+		is_situation_type = situation_demonlord_favorability
+		current_stage = demonlord_favor_baseline
+	}
+}
+
+demonlord_favor_is_pleased = {
+	any_situation = {
+		is_situation_type = situation_demonlord_favorability
+		current_stage = demonlord_favor_pleased
+	}
+}
+
+demonlord_favor_is_exalted = {
+	any_situation = {
+		is_situation_type = situation_demonlord_favorability
+		current_stage = demonlord_favor_exalted
+	}
+}
+
+# Planet hosts at least one Demonlord species.
+planet_hosts_demonlords = {
+	any_owned_species = {
+		has_trait = trait_demonlord
+	}
+}
+
+# One-shot "economic crash" detector. Checked monthly; a flag on the
+# country makes the -5% hit fire once per crash, not every month in deficit.
+demonlord_has_economic_crash = {
+	OR = {
+		has_deficit = energy
+		has_deficit = minerals
+		has_deficit = food
+		has_deficit = consumer_goods
+		has_deficit = alloys
+		has_deficit = influence
+		has_deficit = unity
+	}
+}
