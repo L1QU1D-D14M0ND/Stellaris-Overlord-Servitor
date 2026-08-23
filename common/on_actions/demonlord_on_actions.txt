@@ -1,17 +1,20 @@
-on_game_start = {
+# Stellaris on_action names. on_game_start has no country scope;
+# on_new_game and monthly_pulse are not Stellaris hooks.
+
+on_game_start_country = {
 	events = {
-		demonlord_favorability.0
+		demonlord.1
 	}
 }
 
-on_new_game = {
+on_monthly_pulse_country = {
 	events = {
-		demonlord_favorability.0
+		demonlord.10
 	}
 }
 
-monthly_pulse = {
+on_war_lost = {
 	events = {
-		demonlord_favorability.10
+		demonlord.20
 	}
 }

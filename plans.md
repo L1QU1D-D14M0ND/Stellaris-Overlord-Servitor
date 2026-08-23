@@ -1,4 +1,6 @@
 # Mod title: Demonlord Servitor
+
+Script implementation status, file map, and validation steps: `docs/implementation_notes.md`. Phase checklist: `roadmap.md`.
  
 Description: this mod **adds** (doesn't replace the vanilla Rogue Servitor) a new *Servitor* Style civic named Demonlord Servitor. This new civic follows the line of Rogue Servitor in which you have 2 empire species and both have different roles, but instead of having *Bio-Trophies* you have *Demonlords*.
  

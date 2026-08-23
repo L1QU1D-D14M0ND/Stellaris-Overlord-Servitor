@@ -1,0 +1,131 @@
+namespace = demonlord
+
+# Game start / monthly safety net: start Favorability, grant capital Sanctuary,
+# fire the origin event once. Gated to this civic so it never runs for others.
+country_event = {
+	id = demonlord.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		has_valid_civic = civic_demonlord_servitor
+	}
+
+	immediate = {
+		demonlord_ensure_favorability = yes
+		demonlord_ensure_capital_sanctuary = yes
+		if = {
+			limit = {
+				NOT = { has_country_flag = demonlord_origin_fired }
+			}
+			set_country_flag = demonlord_origin_fired
+			country_event = { id = demonlord.2 days = 1 }
+		}
+	}
+}
+
+# Origin: No Instructions Were Given. Narrative only.
+country_event = {
+	id = demonlord.2
+	title = demonlord.2.name
+	desc = demonlord.2.desc
+	picture = GFX_evt_throne_room
+	show_sound = event_mystic_reveal
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_demonlord_servitor
+	}
+
+	option = {
+		name = demonlord.2.a
+	}
+}
+
+# Monthly pulse: deficit one-shot, scaled tribute while the gift approach is on.
+country_event = {
+	id = demonlord.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		has_valid_civic = civic_demonlord_servitor
+	}
+
+	immediate = {
+		demonlord_ensure_favorability = yes
+
+		if = {
+			limit = {
+				demonlord_has_economic_crash = yes
+				NOT = { has_country_flag = demonlord_deficit_counted }
+			}
+			set_country_flag = demonlord_deficit_counted
+			demonlord_add_favorability = { VALUE = -5 }
+			country_event = { id = demonlord.11 }
+		}
+		else_if = {
+			limit = {
+				demonlord_has_economic_crash = no
+				has_country_flag = demonlord_deficit_counted
+			}
+			remove_country_flag = demonlord_deficit_counted
+		}
+
+		if = {
+			limit = {
+				any_situation = {
+					is_situation_type = situation_demonlord_favorability
+					current_situation_approach = demonlord_approach_tribute
+				}
+			}
+			demonlord_apply_scaled_tribute = yes
+		}
+	}
+}
+
+# Visible: economic crash noticed.
+country_event = {
+	id = demonlord.11
+	title = demonlord.11.name
+	desc = demonlord.11.desc
+	picture = GFX_evt_throne_room
+	show_sound = event_bad_omen
+	is_triggered_only = yes
+
+	option = {
+		name = demonlord.11.a
+	}
+}
+
+# War lost: one-time -5 Favorability, not a monthly bleed.
+country_event = {
+	id = demonlord.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_valid_civic = civic_demonlord_servitor
+	}
+
+	immediate = {
+		demonlord_ensure_favorability = yes
+		demonlord_add_favorability = { VALUE = -5 }
+		country_event = { id = demonlord.21 }
+	}
+}
+
+country_event = {
+	id = demonlord.21
+	title = demonlord.21.name
+	desc = demonlord.21.desc
+	picture = GFX_evt_throne_room
+	show_sound = event_bad_omen
+	is_triggered_only = yes
+
+	option = {
+		name = demonlord.21.a
+	}
+}

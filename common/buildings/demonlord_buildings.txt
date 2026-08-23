@@ -1,0 +1,61 @@
+# Hosts the Demonlord job. No planet cap — the -99% growth trait is the
+# population ceiling, not a building limit. Reuses the Organic Sanctuary
+# icon so a missing custom DDS cannot blank the build list.
+
+building_demonlord_sanctuary = {
+	base_buildtime = 360
+	icon = building_organic_sanctuary
+	category = government
+	can_build = yes
+	can_demolish = yes
+	can_be_ruined = yes
+	can_be_disabled = no
+	position_priority = 100
+
+	building_sets = {
+		government
+		unity
+		urban
+	}
+
+	potential = {
+		exists = owner
+		owner = { has_valid_civic = civic_demonlord_servitor }
+	}
+
+	allow = {
+		hidden_trigger = {
+			exists = owner
+		}
+	}
+
+	destroy_trigger = {
+		exists = owner
+		owner = {
+			NOT = { has_valid_civic = civic_demonlord_servitor }
+		}
+	}
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 400
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	planet_modifier = {
+		job_demonlord_add = 200
+		planet_housing_add = 200
+	}
+
+	ai_weight = {
+		weight = 1000
+	}
+
+	triggered_desc = {
+		text = job_demonlord_effect_desc
+	}
+}

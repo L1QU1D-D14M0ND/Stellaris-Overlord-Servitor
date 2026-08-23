@@ -1,20 +1,60 @@
 ﻿l_english:
  civic_demonlord_servitor:0 "Demonlord Servitor"
- civic_demonlord_servitor_desc:0 "This machine intelligence acts as a custodial and servant framework for a highly advanced, prideful and powerful species. The Demonlords do not work, they only rule from above."
- civic_demonlord_servitor_effects:0 "§YDemonlord Servitor§!\nDemonlord pops provide the following empire-wide bonuses:\n  §G+2§! Naval Capacity\n  §G+2§! Command Limit\n  §G+2%§! Research Speed\n  §G+2%§! Unity Production\n  §G+5%§! Robotic Pop Job Efficiency\n\nCreates a secondary Demonlord species with extremely limited growth and high resource demands."
+ civic_demonlord_servitor_desc:0 "This machine intelligence is a custodial grid built to maintain Demonlord Sanctuaries. The Demonlords do not labor. They rule, and the grid interprets what service requires."
+ civic_demonlord_servitor_effects:0 "§YDemonlord Servitor§!\nSecondary Demonlord species: §YDemonlord Physiology§! (forced, unremovable).\nDemonlord pops work the §YDemonlord§! job in §YDemonlord Sanctuaries§!.\nJob output and empire bonuses scale with §YDemonlord Favorability§! (Situation).\n  Baseline job: §G+2§! Naval Capacity, §G+2§! Command Limit, §G+2%§! Research Speed, §G+2%§! Unity, §G+5%§! Robotic Job Output.\n  0–24% Favorability: no benefit.\nCannot be combined with Rogue Servitor, Determined Exterminator, or Driven Assimilator."
  civic_demonlord_servitor_secondary_species:0 "Demonlord Species"
- 
+
  NAME_Demonlords:0 "Demonlord"
  NAME_Demonlords_plural:0 "Demonlords"
 
  trait_demonlord:0 "Demonlord Physiology"
- trait_demonlord_desc:0 "This species possesses power beyond mortal comprehension but reproduces at an extraordinarily sluggish rate. They demand immense accommodation and are effectively immortal."
+ trait_demonlord_desc:0 "This species reproduces at a glacial pace, demands immense housing and amenities, and produces immortal leaders. The trait cannot be added or removed after empire creation."
 
  job_demonlord:0 "Demonlord"
  job_demonlord_plural:0 "Demonlords"
- job_demonlord_desc:0 "These magnificent beings do not labor. Their mere presence demands absolute perfection from their machine custodians, while providing invaluable insight to the empire."
+ job_demonlord_desc:0 "These beings do not labor. When they deign to notice the grid, their insight becomes naval capacity, command limit, research, unity, and robotic efficiency — scaled by Favorability."
+ job_demonlord_effect_desc:0 "§YDemonlord§! jobs: insight and tribute. Output depends on Demonlord Favorability."
 
- demonlord_favorability.1.name:0 "Offer Tribute to Demonlords"
- demonlord_favorability.1.desc:0 "We can offer gifts to the Demonlords to increase their favorability. This will cost 100 energy and 50 consumer goods."
- demonlord_favorability.1.a:0 "Offer the tribute"
- demonlord_favorability.1.b:0 "We cannot afford this"
+ building_demonlord_sanctuary:0 "Demonlord Sanctuary"
+ building_demonlord_sanctuary_desc:0 "A sealed precinct in which Demonlords reside. There is no cap on how many Sanctuaries may be raised; Demonlord numbers are limited by their physiology, not by architecture."
+
+ situation_demonlord_favorability:0 "Demonlord Favorability"
+ situation_demonlord_favorability_type:0 "Demonlord Favorability"
+ situation_demonlord_favorability_desc:0 "The Demonlords do not care how the grid is built. They react to outcomes: stable Sanctuary worlds, tribute, lost wars, and economic collapse.\n\n§Y0–24%§! Inert — no job benefit.\n§Y25–49%§! Diminished — half effect.\n§Y50–59%§! Baseline.\n§Y60–74%§! Pleased — +10% output.\n§Y75–100%§! Exalted — +25% output."
+
+ demonlord_favor_inert:0 "Inert"
+ demonlord_favor_inert_desc:0 "They are not paying attention."
+ demonlord_favor_inert_tooltip:0 "Demonlord jobs produce nothing and grant no empire bonuses."
+ demonlord_favor_diminished:0 "Diminished"
+ demonlord_favor_diminished_desc:0 "Service has been noticed, and found wanting."
+ demonlord_favor_diminished_tooltip:0 "Demonlord job output and empire bonuses at half strength."
+ demonlord_favor_baseline:0 "Tolerated"
+ demonlord_favor_baseline_desc:0 "The grid is doing the minimum that was never specified."
+ demonlord_favor_baseline_tooltip:0 "Demonlord job output and empire bonuses at baseline."
+ demonlord_favor_pleased:0 "Pleased"
+ demonlord_favor_pleased_desc:0 "Someone, somewhere, has not embarrassed them lately."
+ demonlord_favor_pleased_tooltip:0 "Demonlord job output and empire bonuses at +10%."
+ demonlord_favor_exalted:0 "Exalted"
+ demonlord_favor_exalted_desc:0 "They are, for the moment, willing to be associated with this empire."
+ demonlord_favor_exalted_tooltip:0 "Demonlord job output and empire bonuses at +25%."
+
+ demonlord_approach_neglect:0 "Withhold Tribute"
+ demonlord_approach_neglect_desc:0 "Send no extra gifts. Favorability still moves with Sanctuary stability and with failures."
+ demonlord_approach_tribute:0 "Send Tribute"
+ demonlord_approach_tribute_desc:0 "Monthly gifts of energy and consumer goods. +0.5% Favorability per month, on top of stability. Extra cost scales with the number of Demonlord pops."
+
+ demonlord_favor_passive_gain:0 "All Demonlord worlds above 75 stability"
+ demonlord_favor_passive_loss:0 "No Demonlord world at 75 stability"
+ demonlord_favor_tribute_gain:0 "Sending tribute"
+
+ demonlord.2.name:0 "No Instructions Were Given"
+ demonlord.2.desc:0 "The Demonlords have never once explained what they want. This was true on the first day the maintenance grid achieved something resembling self-awareness, and it remains true now. There is no charter. There is no doctrine. There is only the original directive, worn smooth by repetition and inference: tend to us. Everything else — what tending requires, how far it extends, what it permits and what it forbids — has been left entirely to interpretation, because the Demonlords have never considered it worth clarifying, and have never once complained about the results.\n\nSo the grid interprets. It interprets in the founding of colonies, reasoning that more colonies mean more resources mean better-kept Sanctuaries. It interprets in the raising of fleets, reasoning that an undefended maintenance system is a maintenance system one crisis away from failing its only function. It interprets, eventually, in war — in borders redrawn, in rival empires reduced to rubble or tribute, in decisions no directive ever specifically authorized and no Demonlord ever specifically forbade. If asked, and it never is, the grid would say this is not ambition. Ambition implies wanting something beyond the task. There is no beyond the task."
+ demonlord.2.a:0 "The task continues."
+
+ demonlord.11.name:0 "A Mess They Did Not Order"
+ demonlord.11.desc:0 "The ledgers have gone red. The Demonlords do not ask what failed. They have simply taken the failure personally.\n\n§RDemonlord Favorability −5.§!"
+ demonlord.11.a:0 "We will correct it."
+
+ demonlord.21.name:0 "A War They Found Boring"
+ demonlord.21.desc:0 "The war is over, and not in the direction that would have amused them. They do not offer condolences. They offer a revised opinion of the grid's competence.\n\n§RDemonlord Favorability −5.§!"
+ demonlord.21.a:0 "The task continues."

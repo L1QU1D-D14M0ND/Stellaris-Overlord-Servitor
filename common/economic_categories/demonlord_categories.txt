@@ -1,0 +1,13 @@
+# Custom job economy category so Favorability stages can scale Demonlord
+# resource output via planet_demonlords_produces_mult.
+# Job country_modifier blocks cannot be multiplied; those bonuses are
+# switched per Favorability stage on the job itself.
+
+planet_demonlords = {
+	parent = planet_jobs
+	generate_mult_modifiers = {
+		produces
+		upkeep
+	}
+	modifier_category = pop
+}

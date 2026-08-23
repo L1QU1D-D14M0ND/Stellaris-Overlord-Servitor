@@ -1,9 +1,14 @@
+# Demonlord job. Exclusive to trait_demonlord.
+# Resource output scales via planet_demonlords_produces_mult from Favorability
+# stages. Empire bonuses (naval cap, etc.) cannot be multiplied as job
+# country_modifiers, so each Favorability band has its own triggered block.
+
 demonlord = {
 	category = bio_trophy
 	can_be_automated = no
 	swappable_data = {
 		default = {
-			building_icon = building_organic_sanctuary
+			building_icon = building_demonlord_sanctuary
 		}
 	}
 	tags = {
@@ -13,15 +18,13 @@ demonlord = {
 		is_sapient = yes
 		is_robotic = no
 	}
-	# Strict Lock: ONLY species with the Demonlord trait can take this job
 	possible = {
 		species = {
 			has_trait = trait_demonlord
 		}
 	}
-	# The Rewards: What they produce and consume
 	resources = {
-		category = planet_bio_trophies
+		category = planet_demonlords
 		upkeep = {
 			food = 2
 			consumer_goods = 3
@@ -34,16 +37,66 @@ demonlord = {
 		pop_cat_complex_drone_bonus_workforce_mult = 0.01
 	}
 	weight = {
-		weight = 100
+		weight = 10000
 	}
-	# Empire-Wide Bonuses: These apply to your whole country for every Demonlord pop
-	country_modifier = {
-		country_naval_cap_add = 2
-		command_limit_add = 2
-		country_physics_research_speed_mult = 0.02
-		country_society_research_speed_mult = 0.02
-		country_engineering_research_speed_mult = 0.02
-		country_unity_produces_mult = 0.02
-		job_robot_produces_mult = 0.05
+
+	# 0-24%: fully inert — no empire bonuses. Resource output is zeroed
+	# by the situation stage's planet_demonlords_produces_mult = -1.0.
+
+	# 25-49%: half effect
+	triggered_country_modifier = {
+		potential = {
+			exists = owner
+			owner = { demonlord_favor_is_diminished = yes }
+		}
+		modifier = {
+			country_naval_cap_add = 1
+			command_limit_add = 1
+			all_technology_research_speed = 0.01
+			country_unity_produces_mult = 0.01
+			planet_jobs_robotic_produces_mult = 0.025
+		}
+	}
+	# 50-59%: baseline
+	triggered_country_modifier = {
+		potential = {
+			exists = owner
+			owner = { demonlord_favor_is_baseline = yes }
+		}
+		modifier = {
+			country_naval_cap_add = 2
+			command_limit_add = 2
+			all_technology_research_speed = 0.02
+			country_unity_produces_mult = 0.02
+			planet_jobs_robotic_produces_mult = 0.05
+		}
+	}
+	# 60-74%: +10%
+	triggered_country_modifier = {
+		potential = {
+			exists = owner
+			owner = { demonlord_favor_is_pleased = yes }
+		}
+		modifier = {
+			country_naval_cap_add = 2.2
+			command_limit_add = 2.2
+			all_technology_research_speed = 0.022
+			country_unity_produces_mult = 0.022
+			planet_jobs_robotic_produces_mult = 0.055
+		}
+	}
+	# 75-100%: +25%
+	triggered_country_modifier = {
+		potential = {
+			exists = owner
+			owner = { demonlord_favor_is_exalted = yes }
+		}
+		modifier = {
+			country_naval_cap_add = 2.5
+			command_limit_add = 2.5
+			all_technology_research_speed = 0.025
+			country_unity_produces_mult = 0.025
+			planet_jobs_robotic_produces_mult = 0.0625
+		}
 	}
 }
